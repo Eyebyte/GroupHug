@@ -1,0 +1,44 @@
+VIDEO SPACES
+
+Put MP4 files in assets\video with exactly these names. Each one appears on its
+own as soon as the file is there. Until then, the space shows a neat frame with
+a play symbol and a caption (or, for the use cases, a screenshot of the player).
+
+All videos play muted, on a loop, and only while they're on screen. Keep them
+short (8 to 20 seconds loops best), H.264 MP4, no sound needed, and small:
+about 4 to 8 MB each. 1080p is plenty; 720p is fine for the square ones.
+
+
+THE FOUR BIG IDEAS (16:9 unless marked)
+  crowd.mp4         "The crowd becomes the show."
+                    Guests holding up phones, posting, cheering when their photo
+                    lands on the screen.
+  phone.mp4         "So easy, everyone joins in."   PORTRAIT 9:19 (e.g. 1080x2280,
+                    or 1080x1920 is fine, it's cropped to fit)
+                    Screen recording of the guest page: scan, frame the square,
+                    caption, Sent > Checked > On the wall, the celebration.
+  ai.mp4            "Every post checked. Every moment counted."
+                    Screen recording of Moderation: the AI report, the boxes on
+                    the photo, approving a few posts. Then a scroll through the
+                    event report.
+  control.mp4       "Simple on top. Serious underneath."
+                    Screen recording of the run sheet and show mode: press Go,
+                    the wall changes design, a poll goes up.
+
+
+THE USE CASES (SQUARE 1:1, 1080x1080)
+  conferences.mp4   Conferences and town halls
+  awards.mp4        Award nights and galas
+  weddings.mp4      Weddings and celebrations
+  festivals.mp4     Festivals and concerts
+  launches.mp4      Brand activations and launches
+  fundraisers.mp4   Fundraisers and community
+  Each: the wall working on a screen at that kind of event. A still JPG of the
+  same name in assets\img\product also works if you'd rather not use video
+  (change data-poster in index.html).
+
+
+TIP
+  Viewing the site from this PC (file or localhost) shows each empty space's
+  file name. On the live site the file names are hidden. To see them there,
+  add ?slots to the address: https://grouphug.social/?slots
