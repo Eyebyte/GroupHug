@@ -23,19 +23,52 @@ WHAT'S ON THE PAGE
                  The shapes are drawn from assets\brand\mark-reverse.svg.
                  Timing: the T_ numbers near the top of the hero code in
                  assets\js\site.js. Length: .hero height in site.css.
+                 The wall: 25 photos, 7 video posts, six text posts, a QR code to
+                 grouphug.social, and four Group Hug widgets drawn exactly like
+                 the real ones: This or that (Pineapple on Pizza?), a poll
+                 (Best DJ), a clock with the visitor's own time, and a
+                 fundraiser. The votes and the amount raised are made up again
+                 on every visit. YOU is you.jpg. It's all listed under "wall"
+                 in assets\js\config.js (photos, messages, widgets and their
+                 colours); the photos are in assets\img\wall. To add one, save
+                 a square image there (600 x 600 is plenty) and add its name to
+                 the list. Nothing is ever on screen twice at once: a space gets
+                 a post that isn't showing anywhere else (or in the logo's
+                 shapes) the moment it slides into view. To keep that true on
+                 every screen, wide screens get fewer, bigger rows (the wall
+                 never has more spaces than there are posts). Two text or widget
+                 posts never sit side by side, and the rows behind the logo show
+                 photos while it opens. More photos means more variety.
+                 The order is new every time you're back at the top (while the
+                 logo is closed and the wall can't be seen).
   2. Try it live The live demo wall: QR code to post, and the wall itself.
   3. Why         Four big ideas, each with a video space: the crowd is the show,
                  ease of use, AI moderation and analysis, powerful features.
-  4. Features    18 features as a wall of square tiles. One lights up in its
-                 colour every couple of seconds, like a new post landing.
-  5. Events      Use cases in two moving rows, six cards, "the applications go
-                 on and on". Esports yes, traditional sport no.
-  6. Examples    The real Group Hug player, live from the server, in 12 designs.
-  7. Numbers     74+ widgets (and growing), 40 designs, 24 layouts, 16 AI
-                 checks, 11 templates, 0 apps to download. The widget count is
-                 always shown with a "+" and a note that more are on the way.
-  8. Contact     Enquiry form (name, email, phone optional, message), plus
-                 phone, email and Facebook. Headline filled with the wall.
+  4. Features    18 features as compact cards, three across (two on tablets,
+                 one on phones). A card lights up in its colour only when
+                 someone points at it or tabs to it; nothing moves on its own.
+  5. Examples    The 12 screens of the "Web Demos" event in the Group Hug admin,
+                 playing live from the server with their own posts and widgets
+                 (in preview mode, so visitors don't count as the screen). Change
+                 a design in the admin and the website follows. Keep the event
+                 (it can stay a draft); deleting it would empty the examples.
+                 The stills in assets\img\product are the list's thumbnails.
+                 While a screen loads, the Group Hug logo shows on black. The
+                 portrait screen stands tall in the middle. A see-through design
+                 (like Polaroid party) sits on its "bg" colour from config.js.
+                 The intro names the kinds of events they suit (esports yes,
+                 traditional sport no). The widget count is always shown as
+                 74+ with a note that more are on the way.
+  6. Contact     Enquiry form (name, email, phone optional, message), plus
+                 phone, email and Facebook. The phone number and email are not
+                 in the page as text, so bots that harvest contact details
+                 can't read them. They show when a person points at them or
+                 taps them, the characters squeezing into place; then the link
+                 calls or emails as normal (on a phone: first tap shows it,
+                 second tap calls or emails). Same on the privacy page. "Plan your wall" rises in, and its
+                 full stop is YOU's red post, landing last with the soft glow.
+  Footer         "Room for everyone" starts crowded and makes room, then the
+                 same red post lands as its full stop.
   Privacy statement: privacy.html, opens in a new tab from the footer.
 
 
@@ -55,7 +88,7 @@ THE ONE FILE TO EDIT: assets\js\config.js
                       screenshot, size and design settings). Add, remove or
                       reorder freely. Each one opens the real player at
                       /play/?demo=1 with those settings.
-  contact             Phone, email, Facebook.
+  contact             Phone and email (scrambled, see below), Facebook.
   server              Where the player lives. Change it when the app moves.
 
 The example walls embed the player from the server in a frame. They work today
@@ -63,10 +96,19 @@ The example walls embed the player from the server in a frame. They work today
 frame-ancestors rule to the player, allow grouphug.social or the examples will
 go blank.
 
+CHANGING THE PHONE NUMBER OR EMAIL
+  They're scrambled in config.js (contact > secret) so bots can't read them.
+  [ ] 1. Double-click index.html to open the site from your PC.
+  [ ] 2. Press F12 and click Console.
+  [ ] 3. Type  ghScramble("new@email.com")  and press Enter (for the phone,
+         type it as it should look on the page, e.g. "0400 000 000").
+  [ ] 4. Paste what it gives you between the quotes in config.js. phoneLink is
+         the number to dial: scramble it with +61 and no spaces.
+
 
 CONNECT THE ENQUIRY FORM (about 2 minutes)
   Same service as the Screensmith and Eyebyte sites: Web3Forms.
-  [ ] 1. Go to web3forms.com. Type grouphugsocial@gmail.com in the box and
+  [ ] 1. Go to web3forms.com. Type the Group Hug Gmail address in the box and
          press "Create Access Key". Use this address, not the Screensmith or
          Eyebyte one: the key decides which inbox gets the enquiries.
   [ ] 2. The key arrives in that inbox (check spam). It looks like
@@ -77,7 +119,7 @@ CONNECT THE ENQUIRY FORM (about 2 minutes)
   [ ] 4. Upload the site, then send yourself a test enquiry from the live site.
          First time, check spam and mark it "Not spam".
   Until the key is in, the form still works: Send opens the visitor's email
-  app with the enquiry written out, addressed to grouphugsocial@gmail.com.
+  app with the enquiry written out, addressed to the Group Hug Gmail address.
 
   Each enquiry email has: a reference (GH-ddmmyy-ABC), name, email (just press
   Reply), phone, their message, when they sent it (Sydney time), time on the
@@ -133,6 +175,7 @@ FILES
   assets\js\config.js         Your settings
   assets\js\site.js           The wall, the fly-through, videos, examples
   assets\js\form.js           The enquiry form
+  assets\js\reveal.js         The phone number and email that bots can't read
   assets\js\qrcode.js         QR codes (MIT licence)
   assets\fonts                Gabarito (SIL Open Font Licence, OFL.txt)
   assets\brand                Logos

@@ -26,16 +26,13 @@ THE FOUR BIG IDEAS (16:9 unless marked)
                     the wall changes design, a poll goes up.
 
 
-THE USE CASES (SQUARE 1:1, 1080x1080)
-  conferences.mp4   Conferences and town halls
-  awards.mp4        Award nights and galas
-  weddings.mp4      Weddings and celebrations
-  festivals.mp4     Festivals and concerts
-  launches.mp4      Brand activations and launches
-  fundraisers.mp4   Fundraisers and community
-  Each: the wall working on a screen at that kind of event. A still JPG of the
-  same name in assets\img\product also works if you'd rather not use video
-  (change data-poster in index.html).
+THE HERO WALL (assets\video\wall)
+  Short clips that play as posts on the wall at the top. Square, 480 x 480,
+  no sound, about 8 seconds, H.264 MP4. Each has a still of the same name
+  (.jpg) that shows for the moment before the clip starts. List them under
+  "videos" in assets\js\config.js. They start as soon as the page opens and
+  loop, pause while the wall is scrolled out of view, and are skipped for
+  people who've asked their phone or computer for less motion.
 
 
 TIP

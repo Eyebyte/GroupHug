@@ -5,7 +5,10 @@
   var cfg = window.GH_SITE || {}, C = cfg.contact || {};
   var form = document.getElementById("enq"); if (!form) return;
   var done = document.getElementById("enqDone"), status = document.getElementById("enqStatus"), send = document.getElementById("enqSend");
-  var KEY = (cfg.formKey || "").trim(), EMAIL = C.email || "grouphugsocial@gmail.com", PHONE = C.phone || "0402 738 260";
+  var KEY = (cfg.formKey || "").trim(), GHC = window.GHContact || { email: function () { return ""; }, phone: function () { return ""; } };
+  // the address and number are unscrambled only now, after a person has filled in the form
+  function EMAIL() { return GHC.email(); }
+  function PHONE() { return GHC.phone(); }
   var t0 = Date.now();
   var landing = location.search, referrer = document.referrer;
   var devHost = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -80,7 +83,7 @@
     var first = data.name.split(/\s+/)[0];
     document.getElementById("doneTitle").textContent = viaEmail ? "Almost there, " + first + "." : "Thanks, " + first + ". Your enquiry is with us.";
     document.getElementById("doneText").innerHTML = viaEmail
-      ? "Your email app should have opened with your enquiry written out. Press send there and it comes straight to us. If nothing opened, email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>."
+      ? "Your email app should have opened with your enquiry written out. Press send there and it comes straight to us. If nothing opened, email <a href=\"mailto:" + EMAIL() + "\">" + EMAIL() + "</a>."
       : "We'll get back to you soon. Your reference is <b>" + ref + "</b>.";
     form.hidden = true; done.hidden = false;
     requestAnimationFrame(function () { done.classList.add("in"); done.focus({ preventScroll: true }); });
@@ -105,7 +108,7 @@
 
     if (!KEY) {
       var body = data.message + "\n\n" + data.name + (data.phone ? "\n" + data.phone : "") + "\n\nReference: " + ref;
-      location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Group Hug enquiry " + ref) + "&body=" + encodeURIComponent(body);
+      location.href = "mailto:" + EMAIL() + "?subject=" + encodeURIComponent("Group Hug enquiry " + ref) + "&body=" + encodeURIComponent(body);
       showDone(data, ref, true);
       return;
     }
@@ -137,12 +140,12 @@
       .then(function (res) {
         clearTimeout(timer); busy(false);
         if (res.ok) { form.reset(); showDone(data, ref, false); }
-        else if (res.status === 429) say("Too many enquiries from this connection just now. Wait a minute and send again, or email " + EMAIL + ".", true);
-        else say("Your enquiry didn't send. Send it again, or email " + EMAIL + " or call " + PHONE + ".", true);
+        else if (res.status === 429) say("Too many enquiries from this connection just now. Wait a minute and send again, or email " + EMAIL() + ".", true);
+        else say("Your enquiry didn't send. Send it again, or email " + EMAIL() + " or call " + PHONE() + ".", true);
       })
       .catch(function () {
         clearTimeout(timer); busy(false);
-        say("Your enquiry didn't send, because the connection dropped. Check you're online and send again, or email " + EMAIL + ".", true);
+        say("Your enquiry didn't send, because the connection dropped. Check you're online and send again, or email " + EMAIL() + ".", true);
       });
   });
 

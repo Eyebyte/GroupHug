@@ -106,9 +106,14 @@ html:not(.js) .hero-cta,html.rm .hero-cta{display:flex}
 .try-steps p b{color:var(--paper)}
 .try-steps .btn{justify-self:start;margin-top:8px}
 .screen-frame{position:relative;border-radius:clamp(14px,1.4vw,22px);background:#0B0C0E;padding:clamp(6px,.6vw,10px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 120px -30px rgba(0,0,0,.8);aspect-ratio:16/9}
-.screen-frame iframe,.screen-frame img{position:absolute;inset:clamp(6px,.6vw,10px);width:calc(100% - 2*clamp(6px,.6vw,10px));height:calc(100% - 2*clamp(6px,.6vw,10px));border:0;border-radius:clamp(8px,.9vw,14px);background:#000;object-fit:cover}
-.screen-frame img{z-index:1;transition:opacity .6s}
-.screen-frame img.gone{opacity:0;pointer-events:none}
+.screen-frame iframe,.screen-frame .frame-load{position:absolute;inset:clamp(6px,.6vw,10px);width:calc(100% - 2*clamp(6px,.6vw,10px));height:calc(100% - 2*clamp(6px,.6vw,10px));border:0;border-radius:clamp(8px,.9vw,14px);background:#000}
+/* while a screen loads: the Group Hug logo on black */
+.frame-load{z-index:1;display:grid;place-items:center;transition:opacity .6s}
+.frame-load img{width:min(44%,300px);height:auto;animation:loadBreathe 2.4s ease-in-out infinite}
+.frame-load.gone{opacity:0;pointer-events:none}
+.frame-load.gone img{animation:none}
+@keyframes loadBreathe{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.frame-load img{animation:none}}
 .screen-badge{position:absolute;z-index:3;top:clamp(14px,1.4vw,22px);left:clamp(14px,1.4vw,22px);display:flex;align-items:center;gap:8px;background:rgba(22,23,26,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--pill);padding:7px 14px 7px 12px;font-size:13px;font-weight:700}
 .screen-note{margin-top:16px;color:var(--muted);font-size:15px;font-weight:500}
 
@@ -147,44 +152,23 @@ html:not(.js) .hero-cta,html.rm .hero-cta{display:flex}
 .vslot.has-poster .slot-label span{display:none}
 .vslot.ready .slot-label{display:none}
 
-/* ---------- features ---------- */
-.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:clamp(10px,1.2vw,16px)}
-.feat{position:relative;aspect-ratio:1;border-radius:var(--r-md);background:var(--ink);padding:clamp(18px,1.8vw,26px);display:flex;flex-direction:column;gap:10px;overflow:hidden;
+/* ---------- features ----------
+   Compact cards: small icon on the left, title and line beside it. Three across, two on tablets,
+   one on phones. They still light up in their colour, one at a time, like posts on a wall. */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.feat{position:relative;border-radius:var(--r-md);background:var(--ink);padding:16px 18px 17px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-content:start;overflow:hidden;
   transition:background .45s var(--ease),color .45s,transform .45s var(--spring);cursor:default}
-.feat.wide{grid-column:span 2;aspect-ratio:auto}
-.feat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);margin-bottom:auto;transition:background .45s,color .45s}
-.feat .ic svg{width:24px;height:24px}
-.feat b{font-size:clamp(19px,1.6vw,23px);line-height:1.12;font-weight:800;letter-spacing:-.015em}
-.feat.wide b{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.025em;max-width:14em}
-.feat span{font-size:15px;line-height:1.42;color:var(--muted);transition:color .45s;max-width:34em}
-.feat.wide span{font-size:clamp(15px,1.2vw,17px)}
-.feat:hover,.feat:focus-within,.feat.on{background:var(--acc);color:var(--ink);transform:translateY(-4px)}
-.feat:hover span,.feat:focus-within span,.feat.on span{color:color-mix(in srgb,var(--ink) 80%,var(--acc))}
-.feat:hover .ic,.feat:focus-within .ic,.feat.on .ic{background:rgba(28,29,33,.14);color:var(--ink)}
-@media (max-width:1180px){.feats{grid-template-columns:repeat(3,minmax(0,1fr))}.feat.wide{grid-column:span 1;aspect-ratio:1}.feat.wide b{font-size:clamp(19px,1.6vw,23px)}}
-@media (max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat,.feat.wide{aspect-ratio:auto;min-height:200px}.feat.wide{grid-column:span 2}.feat.wide b{font-size:26px}}
-@media (max-width:420px){.feat span{font-size:14px}.feat{padding:16px}}
+.feat .ic{grid-row:span 2;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);transition:background .45s,color .45s}
+.feat .ic svg{width:20px;height:20px}
+.feat b{font-size:17px;line-height:1.2;font-weight:800;letter-spacing:-.01em;align-self:center;padding-top:1px}
+.feat>span:not(.ic){font-size:14px;line-height:1.45;color:var(--muted);transition:color .45s}
+.feat:hover,.feat:focus-within{background:var(--acc);color:var(--ink);transform:translateY(-2px)}
+.feat:hover>span:not(.ic),.feat:focus-within>span:not(.ic){color:color-mix(in srgb,var(--ink) 80%,var(--acc))}
+.feat:hover .ic,.feat:focus-within .ic{background:rgba(28,29,33,.14);color:var(--ink)}
+@media (max-width:1000px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.feats{grid-template-columns:1fr;gap:8px}.feat{padding:13px 15px 14px;column-gap:11px;row-gap:3px}.feat .ic{width:30px;height:30px;border-radius:9px}.feat .ic svg{width:17px;height:17px}.feat b{font-size:16px}}
 
 /* ---------- use cases ---------- */
-.uses .head{margin-bottom:48px}
-.marquee{display:grid;gap:clamp(4px,1vw,14px);margin:0 0 clamp(56px,7vw,96px);overflow:hidden;-webkit-user-select:none;user-select:none}
-.mrow{overflow:hidden}
-.mtrack{display:flex;width:max-content;gap:clamp(20px,2.4vw,40px);align-items:center;animation:marq 70s linear infinite}
-.mrow.rev .mtrack{animation-direction:reverse;animation-duration:82s}
-.mtrack span{font-weight:800;font-size:clamp(2.6rem,7vw,7rem);line-height:1;letter-spacing:-.035em;white-space:nowrap;color:var(--paper)}
-.mtrack span.o{color:transparent;-webkit-text-stroke:1.5px rgba(246,245,242,.45)}
-.mtrack i{width:clamp(18px,2vw,30px);aspect-ratio:1;border-radius:24%;flex:none}
-@keyframes marq{to{transform:translateX(-50%)}}
-.usecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-@media (max-width:900px){.usecards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.usecards{gap:20px 12px}.usecard b{font-size:16px;gap:8px}.usecard b::before{width:10px;height:10px}.usecard p{font-size:14px}}
-.usecard{display:grid;gap:14px}
-.usecard .vslot{aspect-ratio:1;border-radius:var(--r-md)}
-.usecard b{font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.usecard b::before{content:"";width:14px;height:14px;border-radius:24%;background:var(--acc);flex:none}
-.usecard p{color:var(--muted);font-size:16px;line-height:1.45;margin-top:-6px}
-.uses-more{margin-top:clamp(48px,6vw,80px);font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.35;font-weight:700;letter-spacing:-.01em;max-width:30em;color:var(--muted)}
-.uses-more a{color:var(--paper);text-underline-offset:6px;text-decoration-thickness:3px}
 
 /* ---------- examples ---------- */
 .ex{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
@@ -192,7 +176,8 @@ html:not(.js) .hero-cta,html.rm .hero-cta{display:flex}
 .ex-list{display:grid;gap:4px;max-height:640px;overflow:auto;padding-right:4px;scrollbar-width:thin}
 @media (max-width:980px){.ex-list{display:flex;overflow-x:auto;gap:8px;max-height:none;padding-bottom:8px;margin:0 calc(var(--gutter)*-1);padding-left:var(--gutter);padding-right:var(--gutter);scrollbar-width:none}}
 .ex-list button{display:flex;align-items:center;gap:14px;text-align:left;border:0;background:transparent;border-radius:16px;padding:8px;transition:background .2s;flex:none}
-.ex-list button img{width:76px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;opacity:.7;transition:opacity .2s}
+.ex-list button img{width:76px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;opacity:.7;transition:opacity .2s;background:#000}
+.ex-list button img.odd{object-fit:contain}
 .ex-list button span{display:grid;gap:2px;min-width:0}
 .ex-list button b{font-size:16px;font-weight:700;line-height:1.2}
 .ex-list button small{font-size:13px;color:var(--muted);font-weight:500}
@@ -210,15 +195,6 @@ html:not(.js) .hero-cta,html.rm .hero-cta{display:flex}
 .demo-callout p b{color:var(--paper)}
 
 /* ---------- numbers ---------- */
-.numbers{padding:clamp(64px,8vw,120px) 0;background:var(--ink);overflow:hidden}
-.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-@media (max-width:1000px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:560px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.nums div{display:grid;gap:8px;align-content:start}
-.nums b{font-weight:800;font-size:clamp(3.4rem,7vw,6.4rem);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.nums div:nth-child(6n+1) b{color:var(--sky)}.nums div:nth-child(6n+2) b{color:var(--violet)}.nums div:nth-child(6n+3) b{color:var(--orange)}
-.nums div:nth-child(6n+4) b{color:var(--green)}.nums div:nth-child(6n+5) b{color:var(--gold)}.nums div:nth-child(6n+6) b{color:var(--rose)}
-.nums span{color:var(--muted);font-weight:600;font-size:16px;line-height:1.3}
 
 /* ---------- contact ---------- */
 .contact .giant{margin-bottom:clamp(40px,5vw,72px)}
@@ -275,10 +251,16 @@ html:not(.js) .hero-cta,html.rm .hero-cta{display:flex}
 .enq-tick b{color:var(--green)!important}
 @media (prefers-reduced-motion:reduce){.enq-post{transition:none;transform:rotate(-4deg);opacity:1}.enq-done.in .enq-post{animation:none}}
 
-/* words you can see the wall through */
-.walltext.wt-on{color:transparent;background-image:var(--wallimg);background-size:auto 4em;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;animation:wallpan 90s linear infinite}
-@keyframes wallpan{to{background-position:-192em 0}}
-@media (prefers-reduced-motion:reduce){.walltext.wt-on{animation:none}}
+/* The full stop is a post: YOU's red post lands in place last, with the soft glow. */
+.post-stop{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:.045em;background:var(--red);vertical-align:baseline;transform-origin:50% 100%}
+.nw{white-space:nowrap}
+html.motion .post-stop{opacity:0;transform:translateY(-1.1em) rotate(-14deg) scale(.7);transition:transform .75s cubic-bezier(.3,1.35,.5,1) var(--d,0s),opacity .3s var(--d,0s)}
+html.motion .in .post-stop{opacity:1;transform:none;animation:stopglow 1.1s ease-in-out calc(var(--d,0s) + .55s) 1 both}
+@keyframes stopglow{0%,100%{box-shadow:0 0 0 0 rgba(246,245,242,0)}50%{box-shadow:0 0 .5em .06em rgba(246,245,242,.55)}}
+/* "Room for everyone." starts crowded and makes room */
+html.motion .make-room{letter-spacing:-.1em;transition:letter-spacing 1.5s cubic-bezier(.2,.7,.2,1)}
+html.motion .make-room.in{letter-spacing:-.035em}
+html.motion .make-room .post-stop{--d:1.05s}
 
 /* ---------- footer ---------- */
 .foot{padding:clamp(56px,7vw,96px) 0 40px;border-top:1px solid rgba(255,255,255,.06)}
@@ -291,11 +273,10 @@ html:not(.js) .hero-cta,html.rm .hero-cta{display:flex}
 .foot-links a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- scroll motion ---------- */
-html.motion .big.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-html.motion .big.split .w>span{display:inline-block;transform:translateY(108%);transition:transform 1s var(--ease)}
-html.motion .big.split.in .w>span{transform:none}
+html.motion .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+html.motion .split .w>span{display:inline-block;transform:translateY(108%);transition:transform 1s var(--ease)}
+html.motion .split.in .w>span{transform:none}
 @media (prefers-reduced-motion:reduce){
-  .mtrack{animation:none}
   .live-dot{animation:none}
   .scroll-cue i::after{animation:none}
 }
@@ -336,3 +317,8 @@ html.motion .big.split.in .w>span{transform:none}
 .legal-contact li{padding-left:0}
 .legal-page .foot{padding-top:40px}
 .legal-page .foot-base{margin-top:0}
+/* contact details that squeeze in when a person reaches for them (reveal.js) */
+.rv:not(.rv-on){opacity:.75}
+.rv-on i{display:inline-block;font-style:normal;animation:rvIn .62s var(--spring,cubic-bezier(.34,1.56,.64,1)) var(--d,0ms) both}
+@keyframes rvIn{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0)) scale(.55)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv-on i{animation:none}}
