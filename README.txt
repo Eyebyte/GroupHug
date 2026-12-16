@@ -41,12 +41,20 @@ WHAT'S ON THE PAGE
                  photos while it opens. More photos means more variety.
                  The order is new every time you're back at the top (while the
                  logo is closed and the wall can't be seen).
-  2. Try it live The live demo wall: QR code to post, and the wall itself.
+  2. Try it live The live demo: a big QR code to post and vote from a phone, and
+                 the visitor's own wall, full width. Every visitor has a wall of
+                 their own (see liveDemo below).
   3. Why         Four big ideas, each with a video space: the crowd is the show,
                  ease of use, AI moderation and analysis, powerful features.
-  4. Features    18 features as compact cards, three across (two on tablets,
-                 one on phones). A card lights up in its colour only when
-                 someone points at it or tabs to it; nothing moves on its own.
+  4. Features    The six that win the job as big cards: the crowd plays
+                 along, AI on every post, 74+ widgets, any look any screen,
+                 the run sheet, and scales with the room. Then "And twelve
+                 more." as a tick list, each with one short line. Both lists
+                 are in index.html: a big card has an icon, a colour and a
+                 longer line; a tick has a title and one short line, so
+                 swapping one means writing it the other way. A card lights
+                 up in its colour only when someone points at it; nothing
+                 moves on its own.
   5. Examples    The 12 screens of the "Web Demos" event in the Group Hug admin,
                  playing live from the server with their own posts and widgets
                  (in preview mode, so visitors don't count as the screen). Change
@@ -75,15 +83,24 @@ WHAT'S ON THE PAGE
 THE ONE FILE TO EDIT: assets\js\config.js
   formKey             The Web3Forms access key for the enquiry form. See
                       "CONNECT THE ENQUIRY FORM" below.
-  liveDemo.joinUrl    The guest join link of the live demo event that resets
-                      daily, e.g. https://group-hug.grouphug.workers.dev/e/DEMO
-                      Fills the QR code and the "Post from this device" button.
-                      While it's empty the site says "The live demo wall opens
-                      soon" (on your PC it says where to put the link).
-  liveDemo.screenUrl  A player link for that event's screen. When it's set, the
-                      Try it live screen shows the real live wall (badge: Live
-                      now) and "Live demo wall" tops the Examples list. While
-                      it's empty, both show the player with sample posts.
+  liveDemo.code       The live demo event's code (Fun Fest 2027: HDG5CP). Its
+                      guest page fills the QR code and the "Post from this
+                      device" button ("Post from this phone" on a phone, where
+                      the QR code is hidden).
+  liveDemo.screen     The key of that event's screen (from its /play/KEY link).
+                      The Try it live wall plays it.
+  liveDemo.reset/tz   When the server wipes the demo: 06:00, Australia/Sydney.
+                      Must match the server (Client README, 0.9.7).
+                      How it works: each visitor's browser gets a private
+                      "lane". The QR code and the button carry it to their
+                      phone, and the wall plays it, so they see the crew's
+                      photos plus only their own posts. Their newest post holds
+                      the big spot until they post again. Words they send are
+                      private too; poll votes are shared counts. At 6am the
+                      server wipes every visitor's posts and the page starts a
+                      new lane (and a new QR code) by itself.
+                      Leave code empty and the site shows the player with
+                      sample posts and says "The live demo wall opens soon".
   examples            The 12 design examples (name, the line under it, the
                       screenshot, size and design settings). Add, remove or
                       reorder freely. Each one opens the real player at
@@ -142,7 +159,6 @@ IMAGES
 
 THINGS TO DO BEFORE IT GOES LIVE
   - Connect the enquiry form (above).
-  - Put the live demo's join link (and screen link) in config.js.
   - Remove the metadata feature from the app. The privacy statement says
     metadata is stripped from every photo and video. Today the app still reads
     it (including GPS) in shared\convert.js, copies it into both squares, shows

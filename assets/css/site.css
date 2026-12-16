@@ -93,18 +93,21 @@ html.rm .scroll-cue,html:not(.js) .scroll-cue{display:none}
 html:not(.js) .hero-cta,html.rm .hero-cta{display:flex}
 
 /* ---------- try it live ---------- */
-.try{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center}
-@media (max-width:980px){.try{grid-template-columns:1fr}}
-.try-copy{display:grid;gap:28px}
-.try-join{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.qr-card{width:clamp(170px,16vw,220px);aspect-ratio:1;background:var(--white);border-radius:var(--r-md);padding:14px;flex:none;display:grid;place-items:center;transform:rotate(-3deg);box-shadow:0 30px 70px rgba(0,0,0,.45);transition:transform .5s var(--spring)}
+.try{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,4.5vw,72px) clamp(40px,6vw,110px);align-items:center}
+.try-copy{display:grid;gap:24px;justify-items:start}
+.try-copy .lede{max-width:46ch}
+.try-screen{grid-column:1/-1}
+.qr-card{width:clamp(230px,22vw,310px);aspect-ratio:1;background:var(--white);border-radius:var(--r-md);padding:16px;flex:none;display:grid;place-items:center;transform:rotate(-3deg);box-shadow:0 30px 70px rgba(0,0,0,.45);transition:transform .5s var(--spring);margin-right:clamp(0px,2vw,32px)}
 .qr-card:hover{transform:rotate(0) scale(1.04)}
 .qr-card svg{width:100%;height:100%}
 .qr-card .ph{color:var(--ink);font-weight:700;font-size:14px;line-height:1.3;text-align:center;padding:10px}
-.try-steps{display:grid;gap:10px;flex:1;min-width:220px}
-.try-steps p{color:var(--muted);font-size:16px;line-height:1.45}
-.try-steps p b{color:var(--paper)}
-.try-steps .btn{justify-self:start;margin-top:8px}
+.try-steps{display:grid;gap:12px;list-style:none;counter-reset:step;padding:0;margin:0}
+.try-steps li{counter-increment:step;position:relative;padding-left:40px;color:var(--muted);font-size:16px;line-height:1.5}
+.try-steps li::before{content:counter(step);position:absolute;left:0;top:-1px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--paper);font-size:13px;font-weight:800}
+.try-steps b{color:var(--paper)}
+@media (max-width:760px){.try{grid-template-columns:1fr}.qr-card{justify-self:start;margin:0 0 0 6px}}
+/* on a phone the code is no use to the person holding it: the button is the way in */
+@media (max-width:760px) and (hover:none) and (pointer:coarse){.try.on-phone .qr-card{display:none}}
 .screen-frame{position:relative;border-radius:clamp(14px,1.4vw,22px);background:#0B0C0E;padding:clamp(6px,.6vw,10px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 120px -30px rgba(0,0,0,.8);aspect-ratio:16/9}
 .screen-frame iframe,.screen-frame .frame-load{position:absolute;inset:clamp(6px,.6vw,10px);width:calc(100% - 2*clamp(6px,.6vw,10px));height:calc(100% - 2*clamp(6px,.6vw,10px));border:0;border-radius:clamp(8px,.9vw,14px);background:#000}
 /* while a screen loads: the Group Hug logo on black */
@@ -155,18 +158,27 @@ html:not(.js) .hero-cta,html.rm .hero-cta{display:flex}
 /* ---------- features ----------
    Compact cards: small icon on the left, title and line beside it. Three across, two on tablets,
    one on phones. They still light up in their colour, one at a time, like posts on a wall. */
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.feat{position:relative;border-radius:var(--r-md);background:var(--ink);padding:16px 18px 17px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-content:start;overflow:hidden;
-  transition:background .45s var(--ease),color .45s,transform .45s var(--spring);cursor:default}
-.feat .ic{grid-row:span 2;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);transition:background .45s,color .45s}
-.feat .ic svg{width:20px;height:20px}
-.feat b{font-size:17px;line-height:1.2;font-weight:800;letter-spacing:-.01em;align-self:center;padding-top:1px}
-.feat>span:not(.ic){font-size:14px;line-height:1.45;color:var(--muted);transition:color .45s}
-.feat:hover,.feat:focus-within{background:var(--acc);color:var(--ink);transform:translateY(-2px)}
-.feat:hover>span:not(.ic),.feat:focus-within>span:not(.ic){color:color-mix(in srgb,var(--ink) 80%,var(--acc))}
-.feat:hover .ic,.feat:focus-within .ic{background:rgba(28,29,33,.14);color:var(--ink)}
-@media (max-width:1000px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.feats{grid-template-columns:1fr;gap:8px}.feat{padding:13px 15px 14px;column-gap:11px;row-gap:3px}.feat .ic{width:30px;height:30px;border-radius:9px}.feat .ic svg{width:17px;height:17px}.feat b{font-size:16px}}
+/* features: the six that win the job, big; the rest as a tick list */
+.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat{border-radius:var(--r-md);background:var(--ink);padding:clamp(22px,2.3vw,32px);display:grid;gap:14px;align-content:start;transition:background .35s,color .35s,transform .35s}
+.feat .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);transition:background .35s,color .35s}
+.feat .ic svg{width:26px;height:26px}
+.feat b{font-size:clamp(21px,1.9vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.015em}
+.feat>span:not(.ic){font-size:16px;line-height:1.5;color:var(--muted);transition:color .35s}
+.feat:hover{background:var(--acc);color:var(--ink);transform:translateY(-3px)}
+.feat:hover>span:not(.ic){color:color-mix(in srgb,var(--ink) 80%,var(--acc))}
+.feat:hover .ic{background:rgba(28,29,33,.14);color:var(--ink)}
+.more{margin-top:clamp(44px,5.5vw,72px)}
+.more-h{margin:0 0 6px;font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.015em}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,44px)}
+.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.ticks svg{width:22px;height:22px;color:var(--green);margin-top:1px}
+.ticks p{margin:0}
+.ticks b{display:block;font-size:17px;line-height:1.3;font-weight:800}
+.ticks p span{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:var(--muted)}
+@media (max-width:1000px){.feats,.ticks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.feats{grid-template-columns:1fr;gap:10px}.feat{grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:10px;align-items:center;padding:20px}.feat>span:not(.ic){grid-column:1/-1}.feat .ic{width:44px;height:44px;border-radius:13px}.feat .ic svg{width:22px;height:22px}.ticks{grid-template-columns:1fr}.ticks li{padding:15px 0}}
+@media (prefers-reduced-motion:reduce){.feat:hover{transform:none}}
 
 /* ---------- use cases ---------- */
 
@@ -285,8 +297,7 @@ html.motion .split.in .w>span{transform:none}
 @media (max-width:640px){
   body{font-size:17px}
   .hero{height:175vh}
-  .try-join{gap:20px}
-  .qr-card{width:150px}
+  .qr-card{width:200px}
   .clink{flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px}
   .clink b{text-align:left}
 }
@@ -322,3 +333,24 @@ html.motion .split.in .w>span{transform:none}
 .rv-on i{display:inline-block;font-style:normal;animation:rvIn .62s var(--spring,cubic-bezier(.34,1.56,.64,1)) var(--d,0ms) both}
 @keyframes rvIn{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0)) scale(.55)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rv-on i{animation:none}}
+
+/* Big videos (Dec 2026): the copy sits above and each video runs the full width underneath, so the detail reads.
+   The phone keeps a column beside its copy, as big as the window's height allows. */
+.idea{grid-template-columns:minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:start}
+.idea .idea-copy{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,96px);row-gap:22px;align-items:end;align-content:end}
+.idea .idea-copy .big{grid-column:1;grid-row:1 / span 2;align-self:end}
+.idea .idea-copy .lede,.idea .idea-copy .chips{grid-column:2}
+.idea.flip .idea-copy{order:0}
+.idea .card-behind{inset:3% -1.2% -3% 1.6%;transform:rotate(1.4deg)}
+.idea.flip .card-behind{inset:3% 1.6% -3% -1.2%;transform:rotate(-1.4deg)}
+.idea:has(.idea-media.tall){grid-template-columns:auto minmax(0,1fr);column-gap:clamp(48px,7vw,128px);align-items:center}
+.idea:has(.idea-media.tall) .idea-copy{grid-template-columns:minmax(0,1fr);order:2;align-content:center}
+.idea:has(.idea-media.tall) .idea-copy .big,.idea:has(.idea-media.tall) .idea-copy .lede,.idea:has(.idea-media.tall) .idea-copy .chips{grid-column:1;grid-row:auto}
+.vslot.phone{width:min(clamp(320px,32vw,480px),calc((100svh - 40px) * 9 / 19));border-width:clamp(8px,.7vw,12px);border-radius:clamp(36px,3.2vw,52px)}
+@media (max-width:980px){
+  .idea .idea-copy{grid-template-columns:minmax(0,1fr)}
+  .idea .idea-copy .big,.idea .idea-copy .lede,.idea .idea-copy .chips{grid-column:1;grid-row:auto}
+  .idea:has(.idea-media.tall){grid-template-columns:minmax(0,1fr)}
+  .idea:has(.idea-media.tall) .idea-copy{order:0}
+  .vslot.phone{width:min(420px,86vw)}
+}

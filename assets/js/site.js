@@ -750,32 +750,80 @@
   });
 
   /* ================= try it live ================= */
-  var LD = cfg.liveDemo || {}, ex = cfg.examples || [];
+  // Every visitor gets a wall of their own at the demo event: a random "lane" kept in this browser. The QR code and the
+  // button carry it to the phone, and the wall below plays it, so they see the crew's photos plus only their own posts.
+  // The server wipes the lanes every morning (6am Sydney time), so at that moment the page starts a new one too.
+  var LD = cfg.liveDemo || {}, ex = cfg.examples || [], SERVER = String(cfg.server || "").replace(/\/+$/, "");
+  var live = !!(SERVER && /^[A-Za-z0-9]{3,12}$/.test(LD.code || "") && /^[A-Za-z0-9_-]{6,40}$/.test(LD.screen || ""));
+  function demoDay() {
+    // the demo's day starts at its reset time: before 6am it's still yesterday's wall
+    var rs = String(LD.reset || "06:00").split(":"), at = (+rs[0] || 0) * 60 + (+rs[1] || 0);
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-AU", { timeZone: LD.tz || "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      var d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day));
+      if ((+p.hour) * 60 + (+p.minute) < at) d.setUTCDate(d.getUTCDate() - 1);
+      return d.toISOString().slice(0, 10);
+    } catch (e) { return new Date(Date.now() + (600 - at) * 60000).toISOString().slice(0, 10); }
+  }
+  function newLane() {
+    var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a);
+    return btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  var laneMem = null;
+  function myLane() {
+    var day = demoDay(), x = laneMem;
+    try { x = JSON.parse(localStorage.getItem("gh_demo_lane") || "null") || x; } catch (e) { /* private browsing */ }
+    if (!x || x.day !== day || !/^[A-Za-z0-9_-]{16,40}$/.test(x.lane || "")) {
+      x = { lane: newLane(), day: day };
+      try { localStorage.setItem("gh_demo_lane", JSON.stringify(x)); } catch (e) { /* kept in memory instead */ }
+    }
+    return (laneMem = x);
+  }
+  var lane = live ? myLane() : null;
+  var joinUrl = function () { return SERVER + "/e/" + LD.code + "?lane=" + lane.lane; };
+  var wallUrl = function () { return SERVER + "/play/" + LD.screen + "?preview=1&lane=" + lane.lane; };
   var qrBox = $("#tryQr"), joinBtn = $("#tryJoin");
-  if (LD.joinUrl) { qrBox.innerHTML = qrSvg(LD.joinUrl); joinBtn.href = LD.joinUrl; }
-  else {
-    qrBox.innerHTML = '<p class="ph">' + (devHost ? "The live demo's QR code appears here once its join link is in config.js" : "The live demo wall opens soon.") + "</p>";
+  function paintJoin() { qrBox.innerHTML = qrSvg(joinUrl()); joinBtn.href = joinUrl(); }
+  if (live) {
+    paintJoin();
+    // on a phone the code is no use to you: the button is the way in
+    if (matchMedia("(hover: none) and (pointer: coarse)").matches) {
+      joinBtn.textContent = "Post from this phone";
+      $("#try .try").classList.add("on-phone");
+      if (matchMedia("(max-width: 760px)").matches) $("#tryStep1").innerHTML = "<b>Tap the button</b> below.";
+    }
+  } else {
+    qrBox.innerHTML = '<p class="ph">' + (devHost ? "The live demo's QR code appears here once its event code is in config.js" : "The live demo wall opens soon.") + "</p>";
     joinBtn.hidden = true;
+    $("#tryBadge").textContent = "Sample posts";
+    $("#tryNote").textContent = "The real Group Hug player, running with sample posts.";
   }
-  var tryFrame = $("#tryFrame"), tryUrl = LD.screenUrl || (ex[0] ? demoUrl(ex[0]) : "");
-  if (!LD.screenUrl) { $("#tryBadge").textContent = "Sample posts"; $("#tryNote").textContent = "The real Group Hug player, running with sample posts. The live demo wall resets every day."; }
-  function lazyFrame(frame, getUrl, onShow, onHide) {
-    if (!("IntersectionObserver" in window)) { frame.src = getUrl(); return; }
-    new IntersectionObserver(function (es) {
-      var on = es[0].isIntersecting, url = getUrl();
-      if (on && url && frame.getAttribute("src") !== url) { frame.src = url; onShow && onShow(); }
-      if (!on && frame.getAttribute("src") && frame.getAttribute("src") !== "about:blank") { frame.src = "about:blank"; onHide && onHide(); }
-    }, { rootMargin: "200px 0px" }).observe(frame.parentNode);
+  var tryFrame = $("#tryFrame"), tryLoad = $("#tryLoad");
+  var tryUrl = live ? wallUrl : function () { return ex[0] ? demoUrl(ex[0]) : ""; };
+  var frameOn = function (f) { return !!f.getAttribute("src") && f.getAttribute("src") !== "about:blank"; };
+  // A live wall loads the first time it comes near the screen, then stays loaded: scrolling away and back never
+  // rebuilds it. (While it's off screen the browser hardly draws it, as it does for any frame from another site.)
+  function lazyFrame(frame, getUrl) {
+    var go = function () { var url = getUrl(); if (url && frame.getAttribute("src") !== url) frame.src = url; };
+    if (!("IntersectionObserver" in window)) return go();
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); go(); }
+    }, { rootMargin: "300px 0px" });
+    io.observe(frame.parentNode);
   }
-  var tryLoad = $("#tryLoad");
-  tryFrame.addEventListener("load", function () {
-    if (tryFrame.getAttribute("src") && tryFrame.getAttribute("src") !== "about:blank") setTimeout(function () { tryLoad.classList.add("gone"); }, 1500);
-  });
-  if (tryUrl) lazyFrame(tryFrame, function () { return tryUrl; }, null, function () { tryLoad.classList.remove("gone"); });
+  tryFrame.addEventListener("load", function () { if (frameOn(tryFrame)) setTimeout(function () { tryLoad.classList.add("gone"); }, 1500); });
+  if (tryUrl()) lazyFrame(tryFrame, tryUrl);
+  // 6am: yesterday's wall is gone, so start a fresh one (and a fresh code to scan)
+  if (live) setInterval(function () {
+    if (demoDay() === lane.day) return;
+    lane = myLane(); paintJoin();
+    if (frameOn(tryFrame)) { tryLoad.classList.remove("gone"); tryFrame.src = wallUrl(); }
+  }, 30000);
 
   /* ================= examples ================= */
   var list = [];
-  if (LD.screenUrl) list.push({ name: "Live demo wall", note: "Post to it from your phone", url: LD.screenUrl, shot: "classic", w: 1920, h: 1080 });
   ex.forEach(function (e) { list.push({ name: e.name, note: e.note, url: demoUrl(e), shot: e.shot, w: e.w, h: e.h, bg: e.bg }); });
   var exList = $("#exList"), exFrame = $("#exFrame"), exLoad = $("#exLoad"), exBox = $("#exFrameBox"), cur = -1, exSeen = false;
   list.forEach(function (e, i) {
@@ -805,7 +853,7 @@
   });
   if (list.length) {
     pick(0);
-    lazyFrame(exFrame, function () { exSeen = true; return list[cur].url; }, null, function () { exLoad.classList.remove("gone"); });
+    lazyFrame(exFrame, function () { exSeen = true; return list[cur].url; });
   }
 
   /* ================= contact details from config ================= */

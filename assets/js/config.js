@@ -43,13 +43,16 @@ window.GH_SITE = {
   // The Group Hug server: example walls run on the real player here.
   server: "https://group-hug.grouphug.workers.dev",
 
-  // The live demo wall that resets every day.
-  // joinUrl: the guest page people scan to post (https://.../e/CODE)
-  // screenUrl: a screen of that event (https://.../play/KEY), shown live on the page
-  // Leave them empty and the page shows the real player with sample posts instead, and a placeholder where the QR code goes.
+  // The live demo: Fun Fest 2027, a real event on the Group Hug server. Every visitor gets a wall of their own (the
+  // event's crew photos plus their own posts), and the server wipes visitors' posts at 6am Sydney time every day.
+  // code: the event's code (its guest page is SERVER/e/CODE). screen: the key of the screen that plays on the page
+  // (from SERVER/play/KEY). reset and tz must match the server's demo setting (see the Client README, 0.9.7).
+  // Leave code empty and the page shows the real player with sample posts instead.
   liveDemo: {
-    joinUrl: "",
-    screenUrl: "",
+    code: "HDG5CP",
+    screen: "b4J-5DoulJcz",
+    reset: "06:00",
+    tz: "Australia/Sydney",
   },
 
   // The enquiry form sends through Web3Forms (the same service as the Screensmith and Eyebyte sites).
