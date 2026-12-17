@@ -118,17 +118,24 @@
       access_key: KEY,
       subject: "Group Hug enquiry from " + data.name + " (" + ref + ")",
       from_name: "grouphug.social",
+      replyto: data.email,
       botcheck: false,
-      Reference: ref,
-      Name: data.name,
-      email: data.email,
-      Phone: data.phone || "Not given",
-      Message: data.message,
-      Sent: sydneyTime() + " (Sydney)",
-      "Time on site": onSite(),
-      "Came from": cameFrom(),
-      Device: device(),
     };
+    var enquiry = [["Name", data.name], ["Email", data.email], ["Phone", data.phone || "Not given"], ["Message", data.message]];
+    var I = window.EnquiryInsight;
+    if (I) {
+      // the full picture: the enquiry, quick actions, how they found us, what they looked at, their device (enquiry-insight.js)
+      var b = I.build({ site: "Group Hug", ref: ref, name: data.name, email: data.email, phone: data.phone, message: data.message, enquiry: enquiry });
+      payload.subject = b.subject;
+      Object.keys(b.fields).forEach(function (k) { payload[k] = b.fields[k]; });
+    } else {
+      payload.Reference = ref;
+      enquiry.forEach(function (r) { payload[r[0]] = r[1]; });
+      payload.Sent = sydneyTime() + " (Sydney)";
+      payload["Time on site"] = onSite();
+      payload["Came from"] = cameFrom();
+      payload.Device = device();
+    }
     var ctrl = "AbortController" in window ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -139,7 +146,7 @@
       .then(function (r) { return r.json().catch(function () { return { success: false }; }).then(function (j) { return { ok: r.ok && j.success !== false, status: r.status }; }); })
       .then(function (res) {
         clearTimeout(timer); busy(false);
-        if (res.ok) { form.reset(); showDone(data, ref, false); }
+        if (res.ok) { if (window.EnquiryInsight) window.EnquiryInsight.noteSent(ref); form.reset(); showDone(data, ref, false); }
         else if (res.status === 429) say("Too many enquiries from this connection just now. Wait a minute and send again, or email " + EMAIL() + ".", true);
         else say("Your enquiry didn't send. Send it again, or email " + EMAIL() + " or call " + PHONE() + ".", true);
       })
