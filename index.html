@@ -23,6 +23,11 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<!-- WIP banner: delete from here to "/WIP banner" at launch -->
+<style>.wip{position:relative;z-index:101;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:10px 16px;background:#D93135 repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 10px,transparent 10px 20px);color:#FFFFFF;font:600 14px/1.4 'Gabarito',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;-webkit-font-smoothing:antialiased}.wip-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#16171A;color:#FFFFFF;font:700 12px/1.2 'Gabarito',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.wip-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#FFFFFF}@media (max-width:600px){.wip{font-size:13px;padding:8px 12px}.wip-more{display:none}}</style>
+<aside class="wip" aria-label="Site notice"><span class="wip-tag">Under construction</span><span>This website is a work in progress.<span class="wip-more"> Some parts are unfinished and details may change.</span></span></aside><script>(function(){function go(){var b=document.querySelector(".wip"),n=document.getElementById("nav");if(!b||!n)return;var t=0;function f(){t=0;if(getComputedStyle(n).position!=="fixed"){n.style.top="";return}n.style.top=Math.max(0,b.offsetHeight-(window.scrollY||0))+"px"}function q(){if(!t)t=requestAnimationFrame(f)}addEventListener("scroll",q,{passive:true});addEventListener("resize",q);f()}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})();</script>
+<!-- /WIP banner -->
+
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Group Hug, back to the top"><img src="assets/brand/lockup-reverse.svg" alt="Group Hug" width="146" height="36"></a>
